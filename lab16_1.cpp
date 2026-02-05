@@ -4,13 +4,37 @@
 #include<iomanip>
 using namespace std;
 
-void showData(double *,int,int);
+void showData(double *d,int N,int M){
+    cout << fixed << setprecision(2);
+    for(int i = 0; i < N*M; i++){
+        cout << d[i];
+        if((i + 1) % M == 0) cout << endl;
+        else cout << " ";
+    }
+}
+void randData(double * d,int N,int M){
+	    for(int i = 0; i < N*M; i++){
+        d[i] = (rand() % 101) / 100.0;
+    }
+}
 
-void randData(double *,int,int);
+void findRowSum(double *a, double *b, int N, int M){
+    for(int i = 0; i < N; i++){
+        b[i] = 0;
+        for(int j = 0; j < M; j++){
+            b[i] += a[i * M + j];
+        }
+    }
+}
 
-void findRowSum(const double *,double *,int,int);
-
-void findColSum(const double *,double *,int,int);
+void findColSum(double *a, double *b, int N, int M){
+    for(int j = 0; j < M; j++){
+        b[j] = 0;
+        for(int i = 0; i < N; i++){
+            b[j] += a[i * M + j];
+        }
+    }
+}
 
 int main(){
 	srand(time(0));
